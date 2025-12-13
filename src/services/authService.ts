@@ -1,6 +1,7 @@
 import { jwtDecode } from "jwt-decode";
 import api from "./api";
 import { TokenPayload, useAuthStore } from "@/store/authStore";
+import axios from "axios";
 
 // interface untuk type safety
 export interface LoginCredentials {
@@ -66,8 +67,11 @@ const authService = {
         credentials
       );
       return response.data;
-    } catch (error: any) {
-      throw new Error(error.response?.data?.message || "Login failed");
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        throw new Error(error.response?.data?.message ?? "Login failed");
+      }
+      throw new Error("Unexpected error occurred");
     }
   },
 
@@ -75,8 +79,11 @@ const authService = {
   register: async (data: RegisterCredentials): Promise<void> => {
     try {
       await api.post("/auth/register", data);
-    } catch (error: any) {
-      throw new Error(error.response?.data?.message || "Registration failed");
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        throw new Error(error.response?.data?.message ?? "Registration failed");
+      }
+      throw new Error("Unexpected error occurred");
     }
   },
 
@@ -93,10 +100,13 @@ const authService = {
         }
       );
       return response.data.data;
-    } catch (error: any) {
-      throw new Error(
-        error.response?.data?.message || "Failed to fetch user data"
-      );
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        throw new Error(
+          error.response?.data?.message ?? "Failed to fetch user data"
+        );
+      }
+      throw new Error("Unexpected error occurred");
     }
   },
 
@@ -116,8 +126,11 @@ const authService = {
     try {
       // delete token from localStorage
       await api.post("/auth/logout");
-    } catch (error: any) {
-      throw new Error("Logout failed");
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        throw new Error(error.response?.data?.message ?? "Logout failed");
+      }
+      throw new Error("Unexpected error occurred");
     } finally {
       const { resetAuth } = useAuthStore.getState();
       resetAuth();

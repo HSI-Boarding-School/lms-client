@@ -30,6 +30,8 @@ interface AuthState {
   token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  isCheckingAuth: boolean;
+  isLoggingIn: boolean;
   error: string | null;
 
   // actions
@@ -50,14 +52,16 @@ export const useAuthStore = create<AuthState>()(
       // initial state
       user: null,
       token: null,
-      isAuthenticated: true,
+      isAuthenticated: false,
       decoded: null,
       isLoading: false,
+      isCheckingAuth: false,
+      isLoggingIn: false,
       error: null,
 
       // login action
       login: async (credentials: LoginCredentials) => {
-        set({ isLoading: true, error: null });
+        set({ isLoggingIn: true, error: null });
 
         try {
           const response = await authService.login(credentials);
@@ -71,15 +75,17 @@ export const useAuthStore = create<AuthState>()(
             token,
             user: userData,
             isAuthenticated: true,
-            isLoading: false,
+            isLoggingIn: false,
           });
-        } catch (error: any) {
+        } catch (error: unknown) {
+          const errorMessage =
+            error instanceof Error ? error.message : "Login Failed!";
           set({
             user: null,
             token: null,
             isAuthenticated: false,
-            isLoading: false,
-            error: error.message || "Login Failed!",
+            isLoggingIn: false,
+            error: errorMessage || "Login Failed!",
           });
           throw error;
         }
@@ -110,39 +116,48 @@ export const useAuthStore = create<AuthState>()(
 
       // check auth (validate token)
       checkAuth: async () => {
-        set({ isLoading: true });
+        const { isAuthenticated } = get();
+        if (isAuthenticated) {
+          set({ isCheckingAuth: false });
+          return;
+        }
+        set({ isCheckingAuth: true });
 
         const token = localStorage.getItem("token");
-        const userStr = localStorage.getItem("user");
 
-        if (token && userStr) {
-          try {
-            // validate token with backend
-            const user = await authService.getCurrentUser();
+        if (!token) {
+          set({
+            isAuthenticated: false,
+            isCheckingAuth: false,
+          });
+          return;
+        }
 
-            set({
-              user,
-              token,
-              isAuthenticated: true,
-              isLoading: false,
-              error: null,
-            });
-          } catch (error) {
-            // token invalid / error
-            console.error("token validation error", error);
+        try {
+          // validate token with backend
+          const user = await authService.getCurrentUser();
 
-            // clear everything
-            localStorage.removeItem("token");
-            localStorage.removeItem("user");
+          set({
+            user,
+            token,
+            isAuthenticated: true,
+            isCheckingAuth: false,
+            error: null,
+          });
+        } catch (error) {
+          // token invalid / error
+          console.error("token validation error", error);
 
-            set({
-              user: null,
-              token: null,
-              isAuthenticated: false,
-              isLoading: false,
-              error: "Session expired",
-            });
-          }
+          // clear everything
+          localStorage.removeItem("token");
+
+          set({
+            user: null,
+            token: null,
+            isAuthenticated: false,
+            isCheckingAuth: false,
+            error: "Session expired",
+          });
         }
       },
 

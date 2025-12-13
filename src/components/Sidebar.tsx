@@ -1,14 +1,7 @@
 import React from "react";
 import {
   LayoutDashboard,
-  BookOpen,
-  ClipboardList,
-  FileText,
-  Trophy,
-  AlignCenterVertical as Certificate,
   User,
-  Users,
-  BarChart3,
   Settings,
   X,
 } from "lucide-react";
@@ -28,26 +21,14 @@ interface SidebarProps {
 const menuItems = {
   STUDENT: [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { id: "courses", label: "My Courses", icon: BookOpen },
-    { id: "quizzes", label: "Quizzes", icon: ClipboardList },
-    { id: "assignments", label: "Assignments", icon: FileText },
-    { id: "grades", label: "Grades", icon: Trophy },
-    { id: "certificates", label: "Certificates", icon: Certificate },
     { id: "profile", label: "Profile", icon: User },
   ],
   TEACHER: [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { id: "courses", label: "My Courses", icon: BookOpen },
-    { id: "students", label: "Students", icon: Users },
-    { id: "assignments", label: "Assignments", icon: FileText },
-    { id: "analytics", label: "Analytics", icon: BarChart3 },
     { id: "profile", label: "Profile", icon: User },
   ],
   ADMIN: [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { id: "users", label: "Users", icon: Users },
-    { id: "courses", label: "Courses", icon: BookOpen },
-    { id: "analytics", label: "Analytics", icon: BarChart3 },
     { id: "settings", label: "Settings", icon: Settings },
   ],
 };
