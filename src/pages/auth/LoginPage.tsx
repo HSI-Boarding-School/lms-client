@@ -19,7 +19,7 @@ export default function LoginPage() {
   const [localError, setLocalError] = useState("")
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
-  const { login, isLoading, error, clearError} = useAuthStore()
+  const { login, isLoggingIn, error, clearError} = useAuthStore()
 
 
   // clear error when components unmount 
@@ -80,7 +80,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="h-11"
-                disabled={isLoading}
+                disabled={isLoggingIn}
               />
             </div>
 
@@ -102,7 +102,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="h-11 pr-10"
-                  disabled={isLoading}
+                  disabled={isLoggingIn}
                 />
                 <button
                   type="button"
@@ -133,11 +133,11 @@ export default function LoginPage() {
             </div>
 
             <Button
-              disabled={isLoading}
+              disabled={isLoggingIn}
               type="submit"
               className="w-full h-11 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-medium shadow-lg"
             >
-              {isLoading ? "Signing In..." : "Sign In"}
+              {isLoggingIn ? "Signing In..." : "Sign In"}
             </Button>
 
             <div className="relative my-6">
