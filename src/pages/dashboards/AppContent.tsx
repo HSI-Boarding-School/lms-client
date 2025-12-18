@@ -11,6 +11,9 @@ import { ProfilePage } from "@/pages/users/ProfilePage";
 import { UsersPage } from "@/pages/users/UsersPage";
 import { useUserRoleStore } from "@/store/userStore";
 import { useAuthStore } from "@/store/authStore";
+import FeedbackList from "../feedback/FeedbackList";
+import CreateFeedback from "../feedback/CreateFeedback";
+import FillFeedback from "../feedback/FillFeedback";
 
 function AppContent() {
   const [currentView, setCurrentView] = useState("dashboard");
@@ -70,6 +73,9 @@ function AppContent() {
             <Route path="/dashboard" element={renderDashboard()} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/users" element={<UsersPage />} />
+            <Route path="/feedback" element={<FeedbackList />} />
+            <Route path="/feedback/create" element={<CreateFeedback />} />
+            <Route path="/feedback/:id" element={<FillFeedback />} />
           </Routes>
         </main>
       </div>

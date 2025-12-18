@@ -4,6 +4,7 @@ import {
   User,
   Settings,
   X,
+  MessageSquare,
 } from "lucide-react";
 import { cn } from "../utils/cn";
 import { NavLink } from "react-router";
@@ -21,14 +22,18 @@ interface SidebarProps {
 const menuItems = {
   STUDENT: [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { id: "feedback", label: "Feedback", icon: MessageSquare },
     { id: "profile", label: "Profile", icon: User },
   ],
   TEACHER: [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { id: "feedback", label: "Feedback", icon: MessageSquare },
     { id: "profile", label: "Profile", icon: User },
   ],
   ADMIN: [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { id: "feedback", label: "Feedback", icon: MessageSquare },
+    { id: "users", label: "Users", icon: User },
     { id: "settings", label: "Settings", icon: Settings },
   ],
 };
